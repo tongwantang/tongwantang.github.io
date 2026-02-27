@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>同宛堂 - 南阳国风轻养艾草品牌</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2D6A4F', // 艾草绿（主色）
+                        secondary: '#D4A373', // 原木色（辅助色）
+                        neutral: '#F8F6F0', // 米白色（背景色）
+                        dark: '#333333', // 深灰色（文字色）
+                        light: '#F9F9F9', // 超浅灰（辅助背景）
+                    },
+                    fontFamily: {
+                        song: ['SimSun', 'serif'], // 宋体（正文）
+                        kai: ['KaiTi', 'cursive'], // 楷体（标题，国风）
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 + 全局样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            }
+            .bg-paper {
+                background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z' fill='%232d6a4f' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            }
+            .border-paper {
+                border-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z' fill='%23d4a373' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E") 20 repeat;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+        /* 全局图标垂直对齐，解决图标与文字错位核心样式 */
+        .fa {
+            vertical-align: middle;
+        }
+        /* 全局滚动平滑 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 导航栏滚动样式 */
+        .navbar-scrolled {
+            @apply bg-white shadow-md py-2;
+        }
+    </style>
+</head>
+<!-- 全局字体+背景 -->
+<body class="bg-neutral text-dark font-song antialiased">
+    <!-- 导航栏（固定顶部+移动端适配+滚动变化） -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm py-3">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <!-- LOGO -->
+            <a href="#home" class="flex items-center gap-2">
+                <svg class="w-10 h-10" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30 10C18.95 10 10 18.95 10 30V240C10 251.05 18.95 260 30 260H51C62.05 260 70 251.05 70 240V30C70 18.95 61.05 10 51 10H40L30 10Z" fill="#2D6A4F"/>
+                    <path d="M30 60C30 54.48 34.48 50 40 50H150C155.52 50 160 54.48 160 60V180C160 185.52 155.52 190 150 190H40C34.48 190 30 185.52 30 180V60Z" fill="#D4A373"/>
+                </svg>
+                <span class="text-xl md:text-2xl font-kai font-bold text-primary">同宛堂</span>
+            </a>
+
+            <!-- 桌面端导航 -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-dark hover:text-primary transition-colors font-medium">首页</a>
+                <a href="#brand" class="text-dark hover:text-primary transition-colors font-medium">品牌介绍</a>
+                <a href="#products" class="text-dark hover:text-primary transition-colors font-medium">产品中心</a>
+                <a href="#story" class="text-dark hover:text-primary transition-colors font-medium">品牌故事</a>
+                <a href="#anti-fake" class="text-dark hover:text-primary transition-colors font-medium">防伪查询</a>
+                <a href="#contact" class="text-dark hover:text-primary transition-colors font-medium">联系我们</a>
+                <a href="#member" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors flex items-center gap-1">
+                    <i class="fa fa-user"></i> 会员中心
+                </a>
+            </nav>
+
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-dark text-2xl focus:outline-none">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- 移动端导航菜单（默认隐藏） -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white shadow-lg absolute w-full border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 flex flex-col gap-4">
+                <a href="#home" class="text-dark hover:text-primary transition-colors py-2 border-b border-gray-100">首页</a>
+                <a href="#brand" class="text-dark hover:text-primary transition-colors py-2 border-b border-gray-100">品牌介绍</a>
+                <a href="#products" class="text-dark hover:text-primary transition-colors py-2 border-b border-gray-100">产品中心</a>
+                <a href="#story" class="text-dark hover:text-primary transition-colors py-2 border-b border-gray-100">品牌故事</a>
+                <a href="#anti-fake" class="text-dark hover:text-primary transition-colors py-2 border-b border-gray-100">防伪查询</a>
+                <a href="#contact" class="text-dark hover:text-primary transition-colors py-2 border-b border-gray-100">联系我们</a>
+                <a href="#member" class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors text-center flex items-center justify-center gap-1">
+                    <i class="fa fa-user"></i> 会员中心
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页轮播/主视觉 -->
+    <section id="home" class="pt-24 md:pt-0 bg-paper min-h-screen flex items-center">
+        <div class="container mx-auto px-4 md:px-8 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+                <div class="w-full md:w-1/2 space-y-6">
+                    <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-kai font-bold text-primary leading-tight text-shadow">
+                        艾益身<br/>谱长生
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-700 leading-relaxed">
+                        传承仲景故里艾火精神，以伏牛山道地三年陈艾为核心，<br/>
+                        古法制艾，匠心守护，让千年艾草文化赋能现代健康生活。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="bg-primary text-white px-6 py-3 rounded-md hover:bg-primary/90 transition-colors font-medium flex items-center gap-2">
+                            <i class="fa fa-shopping-bag"></i> 立即选购
+                        </a>
+                        <a href="#brand" class="border-2 border-primary text-primary px-6 py-3 rounded-md hover:bg-primary/5 transition-colors font-medium flex items-center gap-2">
+                            <i class="fa fa-book"></i> 了解品牌
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-6 pt-4">
+                        <div class="flex -space-x-2">
+                            <img src="https://picsum.photos/id/1001/40/40" alt="用户头像" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="https://picsum.photos/id/1002/40/40" alt="用户头像" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="https://picsum.photos/id/1003/40/40" alt="用户头像" class="w-10 h-10 rounded-full border-2 border-white">
+                        </div>
+                        <div class="text-sm text-gray-600">
+                            <span class="font-bold text-primary">10000+</span> 家庭的养生选择
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 relative">
+                    <img src="同宛堂网站/225-600x400.jpg" alt="同宛堂艾草产品" class="w-full h-auto rounded-lg shadow-xl">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg border border-secondary/30 hidden md:block lg:bottom-8 lg:left-8">
+                      <p class="font-kai text-primary text-lg">非遗工艺 · 三年陈艾</p>
+                        <p class="text-sm text-gray-600">石臼捣艾 · 手工卷制</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌介绍 -->
+    <section id="brand" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-kai font-bold text-primary mb-4">品牌介绍</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+                <p class="text-gray-700 max-w-3xl mx-auto">
+                    同宛堂，扎根南阳艾草沃土，坚守古法制艾初心，打造集种植、研发、生产、销售于一体的高品质艾制品标杆品牌
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 品牌优势1：道地原料 -->
+                <div class="bg-neutral p-6 rounded-lg border border-secondary/20 hover:shadow-lg transition-shadow flex flex-col items-center text-center h-full">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-leaf text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-kai text-xl font-bold text-primary mb-3">地道三年陈艾</h3>
+                    <p class="text-gray-600">伏牛山核心产区，天然生长环境，三年陈放醇化，艾草药效更醇厚，温和不刺激。</p>
+                </div>
+                <!-- 品牌优势2：非遗工艺 -->
+                <div class="bg-neutral p-6 rounded-lg border border-secondary/20 hover:shadow-lg transition-shadow flex flex-col items-center text-center h-full">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                       <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>DW2022 图标显示测试</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<style>
+        i {
+            display: inline-block;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <i class="fas fa-hammer text-primary text-2xl"></i>
+</body>
+</html>
+                    </div>
+                    <h3 class="font-kai text-xl font-bold text-primary mb-3">非遗古法制艾</h3>
+                    <p class="text-gray-600">承袭南阳古法，石臼捣艾、手工卷制、日光自然晾晒，拒绝化学添加，保留艾草原生有效成分。</p>
+                </div>
+                <!-- 品牌优势3：现代赋能 -->
+                <div class="bg-neutral p-6 rounded-lg border border-secondary/20 hover:shadow-lg transition-shadow flex flex-col items-center text-center h-full">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-flask text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="font-kai text-xl font-bold text-primary mb-3">现代科技赋能</h3>
+                    <p class="text-gray-600">联合高校研发团队，优化艾草配方，适配现代生活场景，让传统艾灸养生更便捷、更高效。</p>
+                </div>
+            </div>
+
+            <!-- 品牌理念 -->
+            <div class="mt-16 bg-paper p-8 rounded-lg border border-secondary/20">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-full md:w-1/3">
+                        <img src="同宛堂网站/C3A7B99915E4764DE9450A1E45054BEB.png" alt="品牌理念" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                    <div class="w-full md:w-2/3 space-y-4">
+                        <h3 class="font-kai text-2xl font-bold text-primary">品牌理念：守古融新，艾养万家</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            同宛堂立足南阳「中国艾草之乡」的地域优势，以“传承艾草文化，守护全民健康”为使命，既坚守古法制艾的匠心，又结合现代消费需求创新产品形态。
+                            从艾草种植、采摘到成品制作，每一个环节都严格把控，只为让千年艾草文化走出南阳，走进千家万户，成为现代家庭的轻养之选。
+                        </p>
+                        <div class="flex items-center gap-4 text-primary">
+                            <span class="flex items-center gap-1"><i class="fa fa-check-circle"></i> 0化肥种植</span>
+                            <span class="flex items-center gap-1"><i class="fa fa-check-circle"></i> 全程手工</span>
+                            <span class="flex items-center gap-1"><i class="fa fa-check-circle"></i> 品质溯源</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品中心（带分类筛选） -->
+    <section id="products" class="py-20 bg-light">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-kai font-bold text-primary mb-4">产品中心</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+                <p class="text-gray-700 max-w-3xl mx-auto">
+                    以伏牛山道地三年陈艾为核心，打造多品类艾草产品，适配家用、办公、送礼等多种场景
+                </p>
+            </div>
+
+            <!-- 产品分类筛选 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12" id="productTabs">
+                <button class="productTab active px-4 py-2 rounded-md bg-primary text-white hover:bg-primary/90 transition-colors" data-tab="all">
+                    全部产品
+                </button>
+                <button class="productTab px-4 py-2 rounded-md bg-neutral text-dark hover:bg-primary/10 transition-colors" data-tab="moxa-stick">
+                    <i class="fa fa-fire"></i> 艾条艾柱
+                </button>
+                <button class="productTab px-4 py-2 rounded-md bg-neutral text-dark hover:bg-primary/10 transition-colors" data-tab="moxa-patch">
+                    <i class="fa fa-bandage"></i> 艾灸贴膏
+                </button>
+                <button class="productTab px-4 py-2 rounded-md bg-neutral text-dark hover:bg-primary/10 transition-colors" data-tab="gift-box">
+                    <i class="fa fa-gift"></i> 养生礼盒
+                </button>
+            </div>
+
+            <!-- 产品列表 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="productList">
+                <!-- 产品1：三年陈艾条（艾条艾柱类） -->
+                <div class="productItem all moxa-stick bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                    <img src="同宛堂网站/7E0C7364D071DEF7D99B54965383B8B3.png" alt="三年陈艾条" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">三年陈纯艾条</h3>
+                        <p class="text-gray-600 mb-4">40:1艾绒，石臼捣制，家用艾灸馆专用，温经散寒</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥0.52-103</span>
+                            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-1">
+                                查看详情 <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 产品2：艾灸贴（艾灸贴膏类） -->
+                <div class="productItem all moxa-patch bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                    <img src="同宛堂网站/18EE3A3E8B34F8EFB6BF8CF218A3D995.png" alt="艾草艾灸贴" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">地道陈艾绒</h3>
+                        <p class="text-gray-600 mb-4">35:1高纯度，石臼捶打，铺灸/随身灸专用，驱寒除湿</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥1.5</span>
+                            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-1">
+                                查看详情 <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 产品3：艾柱套装（艾条艾柱类） -->
+                <div class="productItem all moxa-stick bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                    <img src="同宛堂网站/6A3DDFD304D49ED0F24ABD5E76DDF097.png" alt="金艾柱套装" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">艾草穴位温灸贴</h3>
+                        <p class="text-gray-600 mb-4">自发热8小时，贴敷方便，颈肩腰腿/宫寒暖宫通用</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥1.33</span>
+                            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-1">
+                                查看详情 <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 产品4：艾草礼盒（养生礼盒类） -->
+                <div class="productItem all gift-box bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                    <img src="同宛堂网站/61A83F017402F14E986EC889B1991DB0.png" alt="艾草养生礼盒" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">艾养草本精油</h3>
+                        <p class="text-gray-600 mb-4">多效草本调和，按摩推背专用，舒经活络</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥0.5</span>
+                            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-1">
+                                查看详情 <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 产品5：艾草膝盖贴（艾灸贴膏类） -->
+                <div class="productItem all moxa-patch bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                    <img src="同宛堂网站/AC3DE5E47F218B0C596BA329E7E3D3BB.png" alt="艾草膝盖贴" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">无烟艾灸盒</h3>
+                        <p class="text-gray-600 mb-4">针对腰腹膝不适，自发热贴合，中老年日常适用</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥1</span>
+                            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-1">
+                                查看详情 <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 产品6：端午艾草礼盒（养生礼盒类） -->
+                <div class="productItem all gift-box bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden">
+                    <img src="同宛堂网站/220CE03B111E849EE44848D2D21A9257.png" alt="端午艾草礼盒" class="w-full h-60 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">盒装暴汗足浴球</h3>
+                        <p class="text-gray-600 mb-4">浴盐球艾草泡脚丸老人儿童家用泡脚草本精油足浴丸</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥3.2-3.5</span>
+                            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-1">
+                                查看详情 <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事（时间轴+折叠面板） -->
+    <section id="story" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-kai font-bold text-primary mb-4">品牌故事</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+                <p class="text-gray-700 max-w-3xl mx-auto">
+                    一脉艾草香，百年同宛堂，从南阳伏牛山到千家万户，我们始终坚守古法制艾的初心
+                </p>
+            </div>
+
+            <!-- 品牌发展时间轴 -->
+            <div class="relative max-w-4xl mx-auto">
+                <!-- 时间轴竖线 -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-0.5 bg-primary/20"></div>
+                
+                <!-- 时间节点1：起源 -->
+                <div class="flex flex-col md:flex-row items-center mb-12 relative">
+                    <div class="w-full md:w-1/2 md:pr-12 text-right mb-6 md:mb-0">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">缘起伏牛，根植南阳</h3>
+                        <p class="text-gray-600">2015年，同宛堂创始人扎根南阳伏牛山，承包千亩艾草种植基地，坚持原生态无化肥种植，只为培育道地艾草。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white"></div>
+                    <div class="w-full md:w-1/2 md:pl-12">
+                        <img src="同宛堂网站/微信图片_20260209162249_163_12.jpg" alt="伏牛山艾草基地" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <!-- 时间节点2：传承 -->
+                <div class="flex flex-col md:flex-row-reverse items-center mb-12 relative">
+                    <div class="w-full md:w-1/2 md:pl-12 text-left mb-6 md:mb-0">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">承袭古法，非遗合作</h3>
+                        <p class="text-gray-600">2018年，与南阳古法制艾非遗传承人合作，重拾石臼捣艾、手工卷制的传统工艺，拒绝机器量产，保留艾草本味。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white"></div>
+                    <div class="w-full md:w-1/2 md:pr-12">
+                        <img src="同宛堂网站/微信图片_20260209162249_164_12.jpg" alt="古法制艾工艺" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <!-- 时间节点3：发展 -->
+                <div class="flex flex-col md:flex-row items-center mb-12 relative">
+                    <div class="w-full md:w-1/2 md:pr-12 text-right mb-6 md:mb-0">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">守古融新，产品创新</h3>
+                        <p class="text-gray-600">2020年，联合高校研发团队，结合现代消费需求，推出艾灸贴、艾草膏等便捷产品，让艾灸养生走进日常。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white"></div>
+                    <div class="w-full md:w-1/2 md:pl-12">
+                        <img src="同宛堂网站/微信图片_20260209162202_159_12.jpg" alt="产品研发" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+
+                <!-- 时间节点4：愿景 -->
+                <div class="flex flex-col md:flex-row-reverse items-center relative">
+                    <div class="w-full md:w-1/2 md:pl-12 text-left mb-6 md:mb-0">
+                        <h3 class="font-kai text-xl font-bold text-primary mb-2">艾养万家，奔赴未来</h3>
+                        <p class="text-gray-600">2025年至今，同宛堂已成为南阳艾制品标杆品牌，产品销往全国，我们始终以「守古融新，艾养万家」为使命，让千年艾草文化赋能现代健康。</p>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full border-4 border-white"></div>
+                    <div class="w-full md:w-1/2 md:pr-12">
+                        <img src="同宛堂网站/微信图片_20260209162204_161_12.jpg" alt="艾养万家" class="w-full h-auto rounded-lg shadow-md">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 艾草文化折叠面板 -->
+            <div class="mt-20 max-w-3xl mx-auto" id="cultureAccordion">
+                <h3 class="font-kai text-2xl font-bold text-primary text-center mb-8">艾草文化小知识</h3>
+                <!-- 面板1 -->
+                <div class="accordionItem border border-secondary/20 rounded-lg mb-4 overflow-hidden">
+                    <div class="accordionHeader bg-neutral px-6 py-4 flex justify-between items-center cursor-pointer hover:bg-primary/5 transition-colors">
+                        <span class="font-medium">南阳为何被称为「中国艾草之乡」？</span>
+                        <i class="fa fa-chevron-down text-primary transition-transform"></i>
+                    </div>
+                    <div class="accordionContent px-6 py-4 bg-white text-gray-700 hidden">
+                        南阳地处伏牛山余脉，气候温润、土壤肥沃，非常适合艾草生长，这里的艾草叶片肥厚、艾绒含量高、有效成分丰富，是全国公认的道地艾草产区。同时，南阳是医圣张仲景的故里，艾灸文化底蕴深厚，古法制艾工艺传承千年，因此被授予「中国艾草之乡」的称号。
+                    </div>
+                </div>
+                <!-- 面板2 -->
+                <div class="accordionItem border border-secondary/20 rounded-lg mb-4 overflow-hidden">
+                    <div class="accordionHeader bg-neutral px-6 py-4 flex justify-between items-center cursor-pointer hover:bg-primary/5 transition-colors">
+                        <span class="font-medium">为什么艾草要陈放三年再使用？</span>
+                        <i class="fa fa-chevron-down text-primary transition-transform"></i>
+                    </div>
+                    <div class="accordionContent px-6 py-4 bg-white text-gray-700 hidden">
+                        新鲜艾草性烈，直接使用易对皮肤造成刺激，且火气过盛。经过三年自然陈放醇化，艾草的烈性会逐渐降低，变得温和醇厚，艾灸时火力更绵柔、渗透力更强，温经散寒的效果更好，同时也能减少艾灸时的烟雾和刺鼻气味。
+                    </div>
+                </div>
+                <!-- 面板3 -->
+                <div class="accordionItem border border-secondary/20 rounded-lg mb-4 overflow-hidden">
+                    <div class="accordionHeader bg-neutral px-6 py-4 flex justify-between items-center cursor-pointer hover:bg-primary/5 transition-colors">
+                        <span class="font-medium">石臼捣艾和机器打艾有什么区别？</span>
+                        <i class="fa fa-chevron-down text-primary transition-transform"></i>
+                    </div>
+                    <div class="accordionContent px-6 py-4 bg-white text-gray-700 hidden">
+                        石臼捣艾是古法工艺，通过人工反复捶打艾草，力度柔和且均匀，能最大程度保留艾草的纤维和有效成分，制成的艾绒色泽金黄、手感绵软、燃烧时火力绵柔。而机器打艾速度快，但力度过大，容易破坏艾草的有效成分，艾绒色泽偏黑，燃烧时火力刚烈，烟雾大，艾灸效果也会大打折扣。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 防伪查询 -->
+    <section id="anti-fake" class="py-20 bg-paper">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-kai font-bold text-primary mb-4">防伪查询</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+              <p class="text-gray-700 max-w-3xl mx-auto"> 为保障您的权益，同宛堂所有产品均配备专属防伪码，扫码或输入防伪码即可查询产品真伪 </p>
+          </div>
+
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg border border-secondary/20">
+                <div class="flex flex-col md:flex-row items-center gap-8 mb-8">
+                    <div class="w-full md:w-1/2">
+                        <img src="同宛堂网站/14494A3EA21FE2FF175FAF2CF7F32978.jpg" alt="防伪码查询" class="w-full h-auto rounded-lg">
+                    </div>
+                    <div class="w-full md:w-1/2 space-y-4">
+                        <h3 class="font-kai text-xl font-bold text-primary">查询方式</h3>
+                        <p class="flex items-start gap-2 text-gray-700">
+                            <i class="fa fa-mobile text-primary text-2xl mt-1"></i>
+                            微信扫码：扫描产品包装上的防伪二维码，进入查询页面验证
+                        </p>
+                        <p class="flex items-start gap-2 text-gray-700">
+                            <i class="fa fa-keyboard-o text-primary text-xl mt-1"></i>
+                            手动输入：在下方输入框填写产品防伪码，点击查询验证
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 防伪查询表单 -->
+                <form id="antiFakeForm" class="space-y-4">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <input type="text" placeholder="请输入16位产品防伪码" class="flex-1 px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-primary">
+                        <button type="submit" class="bg-primary text-white px-6 py-3 rounded-md hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa fa-search"></i> 立即查询
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-500 text-center">
+                        温馨提示：每个防伪码仅可查询3次，超过次数将失效，谨防假冒！
+                    </p>
+                </form>
+
+                <!-- 查询结果展示（默认隐藏） -->
+                <div id="antiFakeResult" class="mt-8 p-4 rounded-lg border hidden">
+                    <div class="flex items-center justify-center gap-4 text-center" id="trueResult">
+                        <i class="fa fa-check-circle text-2xl text-green-500"></i>
+                        <div>
+                            <h4 class="font-bold text-primary">查询成功！该产品为同宛堂正品</h4>
+                            <p class="text-gray-600 text-sm">查询次数：1/3 | 产品批次：20250520 | 生产基地：南阳伏牛山基地</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center gap-4 text-center" id="falseResult">
+                        <i class="fa fa-times-circle text-2xl text-red-500"></i>
+                        <div>
+                            <h4 class="font-bold text-red-500">查询失败！该防伪码无效或已被假冒</h4>
+                            <p class="text-gray-600 text-sm">请检查防伪码是否输入正确，或联系官方客服核实</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-kai font-bold text-primary mb-4">联系我们</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mb-6"></div>
+                <p class="text-gray-700 max-w-3xl mx-auto">
+                    无论您是产品咨询、加盟合作还是意见反馈，我们都将竭诚为您服务
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- 联系信息 -->
+                <div class="space-y-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-map-marker text-primary text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-kai text-xl font-bold text-primary mb-2">品牌地址</h3>
+                            <p class="text-gray-700">河南省南阳市宛城区伏牛山艾草产业园区同宛堂总部</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-phone text-primary text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-kai text-xl font-bold text-primary mb-2">客服热线</h3>
+                            <p class="text-gray-700">400-888-9999（工作日 9:00-18:00）</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fa fa-envelope text-primary text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-kai text-xl font-bold text-primary mb-2">官方邮箱</h3>
+                            <p class="text-gray-700">tongwantang@163.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fab fa-weixin text-primary text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-kai text-xl font-bold text-primary mb-2">官方微信</h3>
+                            <p class="text-gray-700">扫码关注「同宛堂艾草养生」，了解更多产品与养生知识</p>
+                            <div class="mt-2 w-32 h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <span class="text-gray-500 text-sm">&nbsp;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 留言表单 -->
+                <div class="bg-neutral p-8 rounded-lg border border-secondary/20">
+                    <h3 class="font-kai text-xl font-bold text-primary mb-6">在线留言</h3>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2 text-sm">姓名</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-primary" placeholder="请输入您的姓名">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2 text-sm">电话</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-primary" placeholder="请输入您的电话">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 text-sm">留言类型</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-primary">
+                                <option>产品咨询</option>
+                                <option>加盟合作</option>
+                                <option>意见反馈</option>
+                                <option>其他问题</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2 text-sm">留言内容</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-primary" placeholder="请输入您的留言内容"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-md hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+                            <i class="fa fa-paper-plane"></i> 提交留言
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 地图占位 -->
+            <div class="mt-12 max-w-5xl mx-auto rounded-lg overflow-hidden shadow-md">
+                <img src="同宛堂网站/微信图片_2026-02-09_161359_440.png" alt="同宛堂地址地图" class="w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- 品牌信息 -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-8 h-8" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 10C18.95 10 10 18.95 10 30V240C10 251.05 18.95 260 30 260H51C62.05 260 70 251.05 70 240V30C70 18.95 61.05 10 51 10H40L30 10Z" fill="#2D6A4F"/>
+                            <path d="M30 60C30 54.48 34.48 50 40 50H150C155.52 50 160 54.48 160 60V180C160 185.52 155.52 190 150 190H40C34.48 190 30 185.52 30 180V60Z" fill="#D4A373"/>
+                        </svg>
+                        <span class="text-xl font-kai font-bold">同宛堂</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">守古融新，艾养万家<br/>南阳道地艾草品牌，专注高品质艾制品研发与生产</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+						<a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fa-taobao"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fa fab-pinduoduo"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- 快速链接 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-white/20 pb-2">快速链接</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-primary transition-colors">首页</a></li>
+                        <li><a href="#brand" class="hover:text-primary transition-colors">品牌介绍</a></li>
+                        <li><a href="#products" class="hover:text-primary transition-colors">产品中心</a></li>
+                        <li><a href="#story" class="hover:text-primary transition-colors">品牌故事</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+                <!-- 产品系列 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-white/20 pb-2">产品系列</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">艾条艾柱</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">艾灸贴膏</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">艾草洗护</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">养生礼盒</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">端午专属</a></li>
+                    </ul>
+                </div>
+                <!-- 招商合作 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-white/20 pb-2">招商合作</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">线下加盟</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">线上分销</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">企业定制</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">产地直供</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition-colors">合作咨询</a></li>
+                    </ul>
+                </div>
+            </div>
+            <!-- 版权信息 -->
+            <div class="border-t border-white/20 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2025 南阳同宛堂艾草生物科技有限公司 版权所有 | 豫ICP备12345678号-1</p>
+                <p class="mt-2">本网站所有内容未经授权，禁止转载、复制 | 食品经营许可证：JY14113020001234</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary/90 transition-colors hidden z-50">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- 核心交互JS -->
+    <script>
+        // 1. 移动端菜单展开/收起
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换菜单图标
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // 2. 导航栏滚动样式变化
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // 3. 产品分类筛选
+        const productTabs = document.querySelectorAll('.productTab');
+        const productItems = document.querySelectorAll('.productItem');
+        productTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 移除所有激活状态
+                productTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-primary', 'text-white');
+                    t.classList.add('bg-neutral', 'text-dark');
+                });
+                // 添加当前激活状态
+                tab.classList.add('active', 'bg-primary', 'text-white');
+                tab.classList.remove('bg-neutral', 'text-dark');
+                // 筛选产品
+                const tabValue = tab.getAttribute('data-tab');
+                productItems.forEach(item => {
+                    if (tabValue === 'all' || item.classList.contains(tabValue)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. 品牌文化折叠面板
+        const accordionHeaders = document.querySelectorAll('.accordionHeader');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+                // 切换内容显示/隐藏
+                content.classList.toggle('hidden');
+                // 切换图标旋转
+                icon.classList.toggle('rotate-180');
+                // 关闭其他面板
+                accordionHeaders.forEach(h => {
+                    if (h !== header) {
+                        h.nextElementSibling.classList.add('hidden');
+                        h.querySelector('i').classList.remove('rotate-180');
+                    }
+                });
+            });
+        });
+
+        // 5. 防伪查询表单提交
+        const antiFakeForm = document.getElementById('antiFakeForm');
+        const antiFakeResult = document.getElementById('antiFakeResult');
+        const trueResult = document.getElementById('trueResult');
+        const falseResult = document.getElementById('falseResult');
+        if (antiFakeForm) {
+            antiFakeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                antiFakeResult.classList.remove('hidden');
+                // 模拟查询结果（可对接后端接口）
+                const inputVal = antiFakeForm.querySelector('input').value;
+                if (inputVal && inputVal.length === 16) {
+                    trueResult.style.display = 'flex';
+                    falseResult.style.display = 'none';
+                } else {
+                    trueResult.style.display = 'none';
+                    falseResult.style.display = 'flex';
+                }
+            });
+        }
+
+        // 6. 回到顶部按钮
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('hidden');
+            } else {
+                backToTop.classList.add('hidden');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 7. 点击移动端菜单链接关闭菜单
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
